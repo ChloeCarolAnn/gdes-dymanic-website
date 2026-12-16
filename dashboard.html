@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Catspotter CMS</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <section id="loginScreen" class="login-screen">
+    <form id="loginForm" class="login-card">
+      <p class="eyebrow">Catspotter</p>
+      <h1>Sign in</h1>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+      </div>
+      <button id="loginButton" class="button" type="submit">Sign in</button>
+      <a class="button secondary home-button" href="index.html">Back to home</a>
+      <p id="loginNotice" class="notice" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <div id="appScreen" class="hidden">
+    <header class="app-header">
+      <p class="brand"><a href="index.html"><strong>CATSPOTTER</strong></a></p>
+      <div class="header-actions">
+        <span id="userEmail" class="user-email"></span>
+        <button id="logoutButton" class="log-in" type="button">Sign out</button>
+      </div>
+    </header>
+    <main class="app-main">
+      <div class="page-heading">
+        <div>
+          <h1>Dashboard</h1>
+          <p>Keep track of every game and every cat sighting.</p>
+        </div>
+      </div>
+      <section class="stats" aria-label="Collection totals">
+        <div class="stat"><span>Games</span><strong id="gameCount">0</strong></div>
+        <div class="stat"><span>Cat sightings</span><strong id="catCount">0</strong></div>
+      </section>
+      <div class="tabs" role="tablist" aria-label="Manage content">
+        <button class="tab" id="gamesTab" role="tab" aria-selected="true" aria-controls="gamesPanel" type="button">Games</button>
+        <button class="tab" id="catsTab" role="tab" aria-selected="false" aria-controls="catsPanel" type="button">Cats sighted</button>
+      </div>
+      <section id="gamesPanel" class="panel" role="tabpanel" aria-labelledby="gamesTab">
+        <div class="panel-heading">
+          <h2>Games</h2>
+          <button id="addGameButton" class="button" type="button">Add game</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Game title</th><th>Cats in game</th><th>Actions</th></tr></thead>
+            <tbody id="gamesTable"></tbody>
+          </table>
+          <p id="gamesEmpty" class="empty-state hidden">No games yet. Add a game to get started.</p>
+        </div>
+      </section>
+      <section id="catsPanel" class="panel hidden" role="tabpanel" aria-labelledby="catsTab">
+        <div class="panel-heading">
+          <h2>Cats sighted</h2>
+          <button id="addCatButton" class="button" type="button">Add cat sighting</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Cat</th><th>Game</th><th>Cute rating</th><th>Actions</th></tr></thead>
+            <tbody id="catsTable"></tbody>
+          </table>
+          <p id="catsEmpty" class="empty-state hidden">No cat sightings yet. Add your first cat.</p>
+        </div>
+      </section>
+      <p id="appNotice" class="notice" role="status" aria-live="polite"></p>
+    </main>
+  </div>
+
+  <dialog id="editDialog" aria-labelledby="dialogTitle">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <h2 id="dialogTitle"></h2>
+        <button id="closeDialogButton" class="close-button" type="button" aria-label="Close dialog">×</button>
+      </div>
+      <form id="recordForm">
+        <div id="gameFields">
+          <div class="field">
+            <label for="gameTitle">Game title</label>
+            <input id="gameTitle" name="game_title" maxlength="120" required>
+          </div>
+        </div>
+        <div id="catFields" class="hidden">
+          <div class="field">
+            <label for="catName">Cat name</label>
+            <input id="catName" name="cat_name" maxlength="120" required>
+          </div>
+          <div class="field">
+            <label for="catGame">Game</label>
+            <select id="catGame" name="cat_game" required></select>
+          </div>
+          <div class="field">
+            <label for="cuteRating">Cute rating (1–5)</label>
+            <select id="cuteRating" name="cute_rating" required>
+              <option value="1">1 — A little cute</option>
+              <option value="2">2</option>
+              <option value="3">3 — Cute</option>
+              <option value="4">4</option>
+              <option value="5">5 — Extremely cute</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="catImageFile">Cat image</label>
+            <input id="catImageFile" name="cat_image_file" type="file" accept="image/*">
+          </div>
+          <p id="imageHint" class="hint">Choose an image to upload to Firebase Storage. Leave blank to keep the current image.</p>
+          <div class="field">
+            <label for="catImageUrl">Or use an image URL</label>
+            <input id="catImageUrl" name="cat_image_url" type="url" placeholder="https://example.com/cat.jpg">
+          </div>
+        </div>
+        <p id="formNotice" class="notice" role="status" aria-live="polite"></p>
+        <div class="form-actions">
+          <button id="cancelDialogButton" class="button secondary" type="button">Cancel</button>
+          <button id="saveButton" class="button" type="submit">Save</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
